@@ -1,0 +1,139 @@
+/* Performance optimizations for low-end devices */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  [class*="motion"] {
+    animation: none !important;
+  }
+}
+
+/* GPU acceleration for animations */
+.performance-optimized {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Reduce blur effects on low-end devices */
+@media (max-width: 768px) {
+  .bg-circle,
+  .bg-shape {
+    filter: blur(20px) !important;
+  }
+}
+
+/* Disable expensive filters on very low-end devices */
+@media (max-width: 480px) {
+  .bg-circle,
+  .bg-shape {
+    filter: blur(15px) !important;
+  }
+}
+
+/* Reduce backdrop blur on mobile */
+@media (max-width: 768px) {
+  [class*="backdrop-filter"] {
+    backdrop-filter: blur(3px) !important;
+    -webkit-backdrop-filter: blur(3px) !important;
+  }
+}
+
+/* Disable expensive effects on very low-end devices */
+.performance-minimal .bg-circle,
+.performance-minimal .bg-shape,
+.performance-minimal .bg-dots,
+.performance-minimal .bg-svg {
+  display: none !important;
+}
+
+.performance-minimal .contact-bg-graphics {
+  display: none !important;
+}
+
+/* Optimize backdrop filters */
+@media (max-width: 768px) {
+  .navbar.scrolled {
+    backdrop-filter: blur(5px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(5px) saturate(150%) !important;
+  }
+  
+  .navbar-mobile-menu {
+    backdrop-filter: blur(5px) !important;
+  }
+}
+
+/* Reduce animation complexity */
+.performance-reduced * {
+  animation-duration: 0.3s !important;
+  transition-duration: 0.2s !important;
+}
+
+/* Optimize scroll performance */
+.scroll-container {
+  contain: layout style paint;
+  will-change: scroll-position;
+}
+
+.scrollable-section {
+  contain: layout style;
+  will-change: scroll-position;
+}
+
+/* Optimize images */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Reduce repaints */
+.app-container {
+  contain: layout style paint;
+}
+
+/* Optimize transforms */
+[class*="motion"] {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+/* Content visibility for off-screen content */
+.scrollable-section:not(:target) {
+  content-visibility: auto;
+  contain-intrinsic-size: 100vh;
+}
+
+/* Optimize repaints */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reduce paint complexity */
+.contact-bg-graphics,
+.vision-section,
+.about-section {
+  isolation: isolate;
+}
+
+/* Optimize images */
+img {
+  content-visibility: auto;
+}
+
+/* Disable animations on very low-end devices */
+@media (max-width: 480px) {
+  .bg-circle,
+  .bg-shape,
+  .bg-dots {
+    animation: none !important;
+  }
+}
+

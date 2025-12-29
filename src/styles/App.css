@@ -1,0 +1,73 @@
+.app-container {
+  width: 100vw;
+  height: calc(var(--vh, 1vh) * 100);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.scroll-container {
+  display: flex;
+  flex-direction: row;
+  width: 100vw;
+  height: calc(var(--vh, 1vh) * 100);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  contain: layout style paint;
+  will-change: scroll-position;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-container {
+    scroll-behavior: auto;
+  }
+}
+
+.scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollable-section {
+  min-width: 100vw;
+  width: 100vw;
+  height: calc(var(--vh, 1vh) * 100);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  flex-shrink: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  contain: layout style;
+  will-change: scroll-position;
+}
+
+
+section[id="home"] {
+  overflow-y: hidden !important;
+}
+
+/* Mobile viewport fixes */
+@supports (height: 100dvh) {
+  .app-container,
+  .scroll-container,
+  section {
+    height: 100dvh !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container,
+  .scroll-container {
+    height: calc(var(--vh, 1vh) * 100) !important;
+    min-height: calc(var(--vh, 1vh) * 100) !important;
+  }
+  section {
+    min-height: calc(var(--vh, 1vh) * 100) !important;
+  }
+}
+

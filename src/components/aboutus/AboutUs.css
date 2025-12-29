@@ -1,0 +1,232 @@
+.about-section {
+  padding: 140px 20px 80px 20px;
+  background: #ffffff;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 100vh;
+  height: 100%;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(249, 115, 22, 0.3) transparent;
+}
+
+.about-section::-webkit-scrollbar {
+  width: 6px;
+}
+
+.about-section::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.about-section::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #F97316, #FF6B35);
+  border-radius: 3px;
+}
+
+.about-decorative {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.06) 0%, transparent 70%);
+  top: -200px;
+  right: -200px;
+  pointer-events: none;
+}
+
+.about-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  padding: 0 20px;
+}
+
+.about-label {
+  font-size: var(--font-overline);
+  font-weight: 500;
+  color: #F97316;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  display: block;
+}
+
+.about-title {
+  font-size: var(--font-h2);
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 40px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.about-title-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #F97316, #FF6B35);
+  margin-bottom: 40px;
+  border-radius: 2px;
+}
+
+.about-text {
+  font-size: var(--font-body);
+  color: rgba(26, 26, 46, 0.75);
+  line-height: var(--line-loose);
+  margin-bottom: 25px;
+}
+
+.about-core-team-section {
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.about-core-team-content {
+  flex: 1;
+  min-width: 280px;
+}
+
+.about-highlight-box {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.08) 0%, rgba(255, 107, 53, 0.08) 100%);
+  border-left: 4px solid #F97316;
+  padding: 25px 30px;
+  border-radius: 0 12px 12px 0;
+  margin-top: 40px;
+}
+
+.about-highlight-text {
+  color: rgba(26, 26, 46, 0.9);
+  font-size: var(--font-body);
+  font-weight: 500;
+  font-style: italic;
+  margin: 0;
+  line-height: var(--line-loose);
+}
+
+.about-core-team-container {
+  flex: 0 0 auto;
+  min-width: 220px;
+  max-width: 280px;
+}
+
+.about-core-team-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 30px;
+  letter-spacing: -0.01em;
+}
+
+.about-core-team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-core-team-card {
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.06), rgba(255, 107, 53, 0.06));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-core-team-name {
+  font-weight: 600;
+  font-size: var(--font-h4);
+  color: #1a1a2e;
+}
+
+.about-core-team-role {
+  font-size: var(--font-body-sm);
+  color: rgba(26, 26, 46, 0.65);
+}
+
+@media (max-width: 1024px) {
+  .about-section {
+    padding: 130px 18px 70px 18px !important;
+  }
+  .about-core-team-section {
+    gap: 40px !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .about-section {
+    padding: 160px 40px 100px 40px;
+  }
+  .about-container {
+    max-width: 1480px;
+  }
+}
+
+@media (min-width: 1680px) {
+  .about-container {
+    max-width: 1600px;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-core-team-section {
+    flex-direction: column !important;
+    gap: 35px !important;
+  }
+  .about-core-team-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 120px 16px 60px 16px !important;
+  }
+  .about-core-team-section {
+    flex-direction: column !important;
+    gap: 30px !important;
+  }
+  .about-core-team-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+  }
+  .about-core-team-card {
+    padding: 16px 18px !important;
+  }
+  .about-core-team-name {
+    font-size: 0.95rem !important;
+  }
+  .about-core-team-role {
+    font-size: 0.85rem !important;
+  }
+  .about-core-team-title {
+    font-size: 1.2rem !important;
+    margin-bottom: 20px !important;
+  }
+  .about-highlight-box {
+    padding: 18px 20px !important;
+    margin-top: 25px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-section {
+    padding: 110px 12px 50px 12px !important;
+  }
+  .about-core-team-section {
+    gap: 25px !important;
+  }
+  .about-core-team-card {
+    padding: 14px 16px !important;
+  }
+  .about-highlight-box {
+    padding: 15px 18px !important;
+  }
+}
+
