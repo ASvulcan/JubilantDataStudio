@@ -58,6 +58,118 @@
   line-height: var(--line-loose);
 }
 
+.election-text {
+  max-width: 900px;
+  margin: 2rem auto 0;
+  text-align: center;
+  color: rgba(26, 26, 46, 0.8);
+  font-size: var(--font-body-lg);
+  line-height: var(--line-normal);
+}
+
+.election-text p {
+  margin-bottom: 1.5rem;
+}
+
+.election-text p:last-child {
+  margin-bottom: 0;
+}
+
+.content-card {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  padding: 2rem;
+  border: 1px solid rgba(249, 115, 22, 0.05);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s ease;
+  margin: 2rem auto;
+  max-width: 900px;
+}
+
+.content-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.08);
+  border-color: rgba(249, 115, 22, 0.1);
+}
+
+.card-title {
+  font-size: var(--font-h3);
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 2rem;
+  text-align: center;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.x-logo {
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+}
+
+.election-description {
+  max-width: 900px;
+  margin: 3rem auto 0;
+  padding: 2rem;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.05), rgba(249, 115, 22, 0.02));
+  border: 2px solid rgba(249, 115, 22, 0.1);
+  border-radius: 16px;
+  text-align: center;
+  color: rgba(26, 26, 46, 0.9);
+  font-size: var(--font-body-lg);
+  line-height: var(--line-normal);
+}
+
+.election-stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: center;
+  min-width: 120px;
+}
+
+.stat-number {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #F97316;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 4px rgba(249, 115, 22, 0.3);
+}
+
+.stat-label {
+  font-size: var(--font-body-sm);
+  font-weight: 600;
+  color: rgba(26, 26, 46, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.election-details {
+  margin-top: 2rem;
+}
+
+.election-timeline {
+  font-size: var(--font-body);
+  color: rgba(26, 26, 46, 0.8);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.election-timeline strong {
+  color: #1a1a2e;
+  font-weight: 700;
+}
+
 .project-content {
   display: flex;
   flex-direction: column;
@@ -237,6 +349,40 @@
   gap: 24px;
 }
 
+.twitter-posts-section {
+  width: 100%;
+  margin-top: 40px;
+}
+
+.section-title {
+  font-size: var(--font-h3);
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.twitter-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .twitter-posts-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .twitter-posts-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.twitter-post-card,
 .news-article-card {
   background: #ffffff;
   border-radius: 16px;
@@ -245,8 +391,24 @@
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
   position: relative;
   overflow: hidden;
-  cursor: pointer;
   transition: all 0.3s ease;
+  width: 100%;
+  max-width: 500px;
+}
+
+.twitter-post-card blockquote {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.twitter-post-card blockquote.twitter-tweet {
+  margin-bottom: 0;
+}
+
+.news-article-card {
+  cursor: pointer;
 }
 
 .news-article-header {
@@ -369,143 +531,89 @@
 }
 
 /* Responsive Design */
-
 @media (min-width: 1440px) {
-  .our-project-section {
-    padding: 190px 56px 130px 56px;
-  }
-
-  .our-project-container {
-    max-width: 1560px;
-  }
-
-  .news-articles-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 30px;
-  }
-
-  .news-article-card {
-    padding: 28px;
-  }
-
-  .video-overlay {
-    padding: 35px 30px 25px;
-  }
+  .our-project-section { padding: 190px 56px 130px 56px; }
+  .our-project-container { max-width: 1560px; }
+  .news-articles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+  .news-article-card { padding: 28px; }
+  .video-overlay { padding: 35px 30px 25px; }
 }
 
 @media (min-width: 1680px) {
-  .our-project-container {
-    max-width: 1720px;
-  }
+  .our-project-container { max-width: 1720px; }
 }
 
 @media (max-width: 1024px) {
-  .featured-section {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .featured-news-card {
-    max-width: 600px;
-    margin: 0 auto;
-  }
+  .featured-section { grid-template-columns: 1fr; gap: 30px; }
+  .featured-news-card { max-width: 600px; margin: 0 auto; }
 }
 
 @media (max-width: 768px) {
-  .our-project-section {
-    padding: 120px 16px 50px 16px !important;
+  .our-project-section { padding: 120px 16px 50px 16px !important; }
+  .news-articles-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+  .youtube-video-container { max-width: 100%; }
+  .video-overlay { padding: 20px 15px 15px; }
+  .video-title, .video-title-below { font-size: var(--font-h5); }
+  .video-title-below { margin-top: 15px; }
+  .news-section-title { font-size: var(--font-h4); margin-bottom: 30px; }
+  .our-project-footer { padding: 25px 20px !important; margin-top: 40px !important; }
+  .our-project-contact-btn { padding: 12px 28px !important; font-size: 0.9rem !important; }
+  .project-content { gap: 40px; }
+  .featured-section { gap: 20px; }
+
+  .election-stats {
+    gap: 1.5rem;
   }
 
-  .news-articles-grid {
-    grid-template-columns: 1fr !important;
-    gap: 20px !important;
+  .stat-item {
+    min-width: 100px;
   }
 
-  .youtube-video-container {
-    max-width: 100%;
+  .stat-number {
+    font-size: 3rem;
   }
 
-  .video-overlay {
-    padding: 20px 15px 15px;
-  }
-
-  .video-title {
-    font-size: var(--font-h5);
-  }
-
-  .video-title-below {
-    font-size: var(--font-h5);
-    margin-top: 15px;
-  }
-
-  .news-section-title {
-    font-size: var(--font-h4);
-    margin-bottom: 30px;
-  }
-
-  .our-project-footer {
-    padding: 25px 20px !important;
-    margin-top: 40px !important;
-  }
-
-  .our-project-contact-btn {
-    padding: 12px 28px !important;
-    font-size: 0.9rem !important;
-  }
-
-  .project-content {
-    gap: 40px;
-  }
-
-  .featured-section {
-    gap: 20px;
+  .election-description {
+    padding: 1.5rem;
   }
 }
 
+
+
 @media (max-width: 480px) {
-  .our-project-section {
-    padding: 110px 12px 40px 12px !important;
+  .our-project-section { padding: 110px 12px 40px 12px !important; }
+  .news-articles-grid { gap: 16px !important; }
+  .news-article-card { padding: 20px !important; }
+  .news-article-meta { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .our-project-footer { padding: 20px 16px !important; }
+  .our-project-contact-btn { padding: 10px 24px !important; font-size: 0.85rem !important; }
+  .video-overlay { padding: 15px 12px 12px; }
+  .video-title, .video-title-below { font-size: var(--font-body); font-weight: 600; }
+  .video-title-below { margin-top: 12px; }
+  .video-description { font-size: var(--font-body-xs); }
+
+  .election-description {
+    margin: 2rem auto 0;
+    padding: 1.2rem;
   }
 
-  .news-articles-grid {
-    gap: 16px !important;
+  .election-stats {
+    gap: 1rem;
   }
 
-  .news-article-card {
-    padding: 20px !important;
+  .stat-item {
+    min-width: 80px;
   }
 
-  .news-article-meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
+  .stat-number {
+    font-size: 2.5rem;
   }
 
-  .our-project-footer {
-    padding: 20px 16px !important;
-  }
-
-  .our-project-contact-btn {
-    padding: 10px 24px !important;
-    font-size: 0.85rem !important;
-  }
-
-  .video-overlay {
-    padding: 15px 12px 12px;
-  }
-
-  .video-title {
-    font-size: var(--font-body);
-    font-weight: 600;
-  }
-
-  .video-title-below {
-    font-size: var(--font-body);
-    font-weight: 600;
-    margin-top: 12px;
-  }
-
-  .video-description {
+  .stat-label {
     font-size: var(--font-body-xs);
+  }
+
+  .election-timeline {
+    font-size: var(--font-body-sm);
   }
 }

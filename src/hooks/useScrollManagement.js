@@ -19,15 +19,15 @@ export function useScrollManagement(scrollContainerRef, loading, currentSection,
 
   const scrollToIndex = useCallback((index) => {
     if (!scrollContainerRef.current) return;
-    
+
     const sectionWidth = window.innerWidth;
     const targetScroll = index * sectionWidth;
-    
+
     const sectionId = SECTION_IDS[index];
     if (sectionId) {
       window.history.pushState(null, '', `#${sectionId}`);
     }
-    
+
     if (lenisRef.current) {
       lenisRef.current.scrollTo(targetScroll, {
         duration: 0.8,
@@ -39,7 +39,7 @@ export function useScrollManagement(scrollContainerRef, loading, currentSection,
         behavior: 'smooth'
       });
     }
-    
+
     setCurrentSection(index);
   }, [scrollContainerRef, lenisRef, setCurrentSection]);
 
@@ -87,11 +87,11 @@ export function useScrollManagement(scrollContainerRef, loading, currentSection,
 
     const handleScroll = () => {
       if (isScrollingRef.current) return;
-      
+
       const scrollLeft = container.scrollLeft;
       const sectionWidth = window.innerWidth;
       const newSection = Math.round(scrollLeft / sectionWidth);
-      
+
       if (newSection !== currentSectionRef.current && newSection >= 0 && newSection <= LAST_SECTION_INDEX) {
         setCurrentSection(newSection);
         const sectionId = SECTION_IDS[newSection];
@@ -129,4 +129,3 @@ export function useScrollManagement(scrollContainerRef, loading, currentSection,
 
   return { scrollToIndex, scrollToSection, lenisRef };
 }
-

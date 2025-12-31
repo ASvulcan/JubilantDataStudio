@@ -3,15 +3,15 @@ import { SECTION_IDS, SECTIONS_WITH_VERTICAL_SCROLL, SCROLL_THRESHOLD, SCROLL_TI
 export function createScrollToIndex(lenisRef, scrollContainerRef, setCurrentSection) {
   return (index) => {
     if (!scrollContainerRef.current) return;
-    
+
     const sectionWidth = window.innerWidth;
     const targetScroll = index * sectionWidth;
-    
+
     const sectionId = SECTION_IDS[index];
     if (sectionId) {
       window.history.pushState(null, '', `#${sectionId}`);
     }
-    
+
     if (lenisRef.current) {
       lenisRef.current.scrollTo(targetScroll, {
         duration: 0.8,
@@ -23,7 +23,7 @@ export function createScrollToIndex(lenisRef, scrollContainerRef, setCurrentSect
         behavior: 'smooth'
       });
     }
-    
+
     setCurrentSection(index);
   };
 }
@@ -144,17 +144,17 @@ export function createHandleWheel(
 function handleSectionNavigation(newSection, lenisRef, setCurrentSection) {
   const sectionWidth = window.innerWidth;
   const targetScroll = newSection * sectionWidth;
-  
+
   const sectionId = SECTION_IDS[newSection];
   if (sectionId) {
     window.history.pushState(null, '', `#${sectionId}`);
   }
-  
+
   lenisRef.current.scrollTo(targetScroll, {
     duration: 0.8,
     easing: (t) => 1 - Math.pow(1 - t, 3),
   });
-  
+
   setCurrentSection(newSection);
 }
 
@@ -188,4 +188,3 @@ export function createHandleWheelWithSectionCheck(handleWheel, currentSectionRef
     handleWheel(e);
   };
 }
-

@@ -1,9 +1,19 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useMemo, memo, useState, useEffect } from 'react';
 import { FaPlay } from 'react-icons/fa';
+import { SiX } from 'react-icons/si';
 import { colors } from '../../theme/colors';
 import { useScrollContext } from '../../context/ScrollContext';
 import './OurProject.css';
+
+const twitterPosts = [
+  `<blockquote class="twitter-tweet"><p lang="mr" dir="ltr">महाराष्ट्र नगर परिषद- नगर पंचायत निवडणुक 2025<br><br>246 नगर परिषद आणि 42 नगर पंचायत निवडणुक JDS Exit Poll VS Result <a href="https://t.co/idnpdncO3J">pic.twitter.com/idnpdncO3J</a></p>&mdash; Jubilant Data Studio (@jubilant_studio) <a href="https://twitter.com/jubilant_studio/status/2003007958209511657?ref_src=twsrc%5Etfw">December 22, 2025</a></blockquote>`,
+  `<blockquote class="twitter-tweet"><p lang="mr" dir="ltr">महाराष्ट्र नगर परिषद- नगर पंचायत निवडणुक 2025<br><br>246 नगर परिषद आणि 42 नगर पंचायत निवडणुक JDS Exit Poll VS Result <a href="https://t.co/cS7guh0Diz">pic.twitter.com/cS7guh0Diz</a></p>&mdash; Jubilant Data Studio (@jubilant_studio) <a href="https://twitter.com/jubilant_studio/status/2003008959633035633?ref_src=twsrc%5Etfw">December 22, 2025</a></blockquote>`,
+  `<blockquote class="twitter-tweet"><p lang="mr" dir="ltr">महाराष्ट्र नगर परिषद- नगर पंचायत निवडणुक 2025<br><br>246 नगर परिषद आणि 42 नगर पंचायत निवडणुक JDS Exit Poll VS Result <a href="https://t.co/lspU4RL2JW">pic.twitter.com/lspU4RL2JW</a></p>&mdash; Jubilant Data Studio (@jubilant_studio) <a href="https://twitter.com/jubilant_studio/status/2003009623624921482?ref_src=twsrc%5Etfw">December 22, 2025</a></blockquote>`,
+  `<blockquote class="twitter-tweet"><p lang="mr" dir="ltr">महाराष्ट्र नगर परिषद- नगर पंचायत निवडणुक 2025<br><br>246 नगर परिषद आणि 42 नगर पंचायत निवडणुक JDS Exit Poll VS Result <a href="https://t.co/iM1kM0Lage">pic.twitter.com/iM1kM0Lage</a></p>&mdash; Jubilant Data Studio (@jubilant_studio) <a href="https://twitter.com/jubilant_studio/status/2003010477904080909?ref_src=twsrc%5Etfw">December 22, 2025</a></blockquote>`,
+  `<blockquote class="twitter-tweet"><p lang="mr" dir="ltr">महाराष्ट्र नगर परिषद- नगर पंचायत निवडणुक 2025 246 नगर परिषद आणि 42 नगर पंचायत निवडणुक JDS Exit Poll VS Result <a href="https://t.co/WgE6GC3tZ9">pic.twitter.com/WgE6GC3tZ9</a></p>&mdash; Jubilant Data Studio (@jubilant_studio) <a href="https://twitter.com/jubilant_studio/status/2003011177392275602?ref_src=twsrc%5Etfw">December 22, 2025</a></blockquote>`,
+  `<blockquote class="twitter-tweet"><p lang="mr" dir="ltr">महाराष्ट्र नगर परिषद- नगर पंचायत निवडणुक 2025<br><br>246 नगर परिषद आणि 42 नगर पंचायत निवडणुक JDS Exit Poll VS Result <a href="https://t.co/WJ0NrFz969">pic.twitter.com/WJ0NrFz969</a></p>&mdash; Jubilant Data Studio (@jubilant_studio) <a href="https://twitter.com/jubilant_studio/status/2003012129172164911?ref_src=twsrc%5Etfw">December 22, 2025</a></blockquote>`
+];
 
 const newsArticles = [
   {
@@ -137,7 +147,7 @@ const YouTubeVideo = memo(function YouTubeVideo() {
     const checkMobile = () => {
       setIsMobile(window.innerWidth <= 768);
     };
-    
+
     checkMobile();
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
@@ -153,16 +163,16 @@ const YouTubeVideo = memo(function YouTubeVideo() {
     >
       <div className="video-wrapper">
         {isMobile ? (
-          <a 
-            href="https://www.youtube.com/watch?v=2Q4UkfYmEEA" 
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <a
+            href="https://www.youtube.com/watch?v=2Q4UkfYmEEA"
+            target="_blank"
+            rel="noopener noreferrer"
             className="mobile-video-link"
           >
-            <img 
-              src="https://img.youtube.com/vi/2Q4UkfYmEEA/maxresdefault.jpg" 
-              alt="Watch Our Journey in Data Analytics" 
-              className="mobile-video-thumbnail" 
+            <img
+              src="https://img.youtube.com/vi/2Q4UkfYmEEA/maxresdefault.jpg"
+              alt="Watch Our Journey in Data Analytics"
+              className="mobile-video-thumbnail"
             />
             <div className="mobile-play-button">
               <FaPlay size={40} color="white" />
@@ -183,6 +193,67 @@ const YouTubeVideo = memo(function YouTubeVideo() {
     </motion.div>
   );
 });
+
+const TwitterPostCard = memo(function TwitterPostCard({ html, index }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-50px' });
+
+  useEffect(() => {
+    if (!ref.current) return;
+
+    // Create the blockquote element
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = html;
+    const blockquote = tempDiv.firstElementChild;
+
+    // Clear the container and append the blockquote
+    ref.current.innerHTML = '';
+    ref.current.appendChild(blockquote);
+
+    // Load Twitter widgets when the component mounts and Twitter script is available
+    const loadTwitterWidgets = () => {
+      if (window.twttr && window.twttr.widgets) {
+        window.twttr.widgets.load(ref.current);
+      }
+    };
+
+    // Small delay to ensure DOM is ready
+    setTimeout(() => {
+      // Check if Twitter script is already loaded
+      if (window.twttr) {
+        loadTwitterWidgets();
+      } else {
+        // Wait for Twitter script to load
+        const checkTwitter = setInterval(() => {
+          if (window.twttr) {
+            clearInterval(checkTwitter);
+            loadTwitterWidgets();
+          }
+        }, 100);
+
+        // Cleanup interval after 10 seconds
+        setTimeout(() => clearInterval(checkTwitter), 10000);
+      }
+    }, 100);
+  }, [html]);
+
+  return (
+    <motion.div
+      ref={ref}
+      className="twitter-post-card"
+      initial={{ opacity: 0, y: 30 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
+      whileHover={{
+        scale: 1.02,
+        boxShadow: `0 15px 40px ${colors.shadowLight}`,
+        transition: { duration: 0.2 }
+      }}
+      style={{ willChange: 'transform' }}
+    />
+  );
+});
+
 
 export default function OurProject() {
   const headerRef = useRef(null);
@@ -217,35 +288,55 @@ export default function OurProject() {
           <p className="our-project-subtitle">
             Explore our transformative work in data analytics and its impact on society, economy, and decision-making.
           </p>
+          <motion.div
+            className="content-card"
+            initial={reduceAnimations ? false : { opacity: 0, y: 30 }}
+            animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
+            transition={reduceAnimations ? {} : { duration: 0.6, delay: 0.4 }}
+          >
+
+            <div className="election-text">
+              <p>
+                The Maharashtra Municipal Council (Nagar Parishad) and Town Council (Nagar Panchayat) elections 2025 covered a total of 246 Nagar Parishads and 42 Nagar Panchayats (288 local bodies overall). Polling occurred in two phases on December 2 and December 20, 2025, with results declared on December 21, 2025.
+              </p>
+              <p>
+                JDS conducted what was described as the largest exit poll for these local body elections, focusing on predicting outcomes in rural and semi-urban areas across the state.
+              </p>
+            </div>
+            <div className="election-description">
+              <div className="election-stats">
+                <div className="stat-item">
+                  <div className="stat-number">246</div>
+                  <div className="stat-label">Nagar Parishads</div>
+                </div>
+                <div className="stat-item">
+                  <div className="stat-number">42</div>
+                  <div className="stat-label">Nagar Panchayats</div>
+                </div>
+                <div className="stat-item">
+                  <div className="stat-number">288</div>
+                  <div className="stat-label">Total Local Bodies</div>
+                </div>
+              </div>
+              <div className="election-details">
+                <p className="election-timeline">
+                  <strong>Polling:</strong> Two phases on December 2 & December 20, 2025
+                  <br />
+                  <strong>Results:</strong> Declared on December 21, 2025
+                </p>
+              </div>
+            </div>
+          </motion.div>
         </motion.div>
 
         <div className="project-content">
-          <div className="featured-section">
-            <div className="video-section">
-              <YouTubeVideo />
-              <motion.h3
-                className="video-title-below"
-                initial={reduceAnimations ? false : { opacity: 0, y: 20 }}
-                animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
-                transition={reduceAnimations ? {} : { duration: 0.6, delay: 0.8 }}
-              >
-                Watch Our Journey in Data Analytics
-              </motion.h3>
-            </div>
-
-            <div className="featured-news-section">
-              <motion.div
-                className="featured-news-card"
-                initial={reduceAnimations ? false : { opacity: 0, x: 30 }}
-                animate={isHeaderInView ? { opacity: 1, x: 0 } : {}}
-                transition={reduceAnimations ? {} : { duration: 0.6, delay: 0.4 }}
-              >
-                <NewsArticleCard article={memoizedNewsArticles[6]} index={0} />
-              </motion.div>
+          <div className="twitter-posts-section">
+            <div className="twitter-posts-grid">
+              {twitterPosts.map((html, index) => (
+                <TwitterPostCard key={index} html={html} index={index} />
+              ))}
             </div>
           </div>
-
-
         </div>
 
         <motion.div
