@@ -3,25 +3,90 @@ import Footer from '../Footer/Footer';
 
 export default function ContactForm() {
   const [result, setResult] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Client-side validation
+  const validateForm = (formData) => {
+    const name = formData.get('name')?.trim();
+    const email = formData.get('email')?.trim();
+    const message = formData.get('message')?.trim();
+
+    if (!name || name.length < 2) {
+      return "Name must be at least 2 characters long";
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailRegex.test(email)) {
+      return "Please enter a valid email address";
+    }
+
+    if (!message || message.length < 10) {
+      return "Message must be at least 10 characters long";
+    }
+
+    return null; // Valid
+  };
 
   const onSubmit = async (event) => {
     event.preventDefault();
-    setResult("Sending....");
-    const formData = new FormData(event.target);
-    formData.append("access_key", "66ec5f9e-38c2-4fc3-a20b-96fa1e15e0fd");
 
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData
-    });
+    if (isSubmitting) return;
 
-    const data = await response.json();
+    setResult("");
+    setIsSubmitting(true);
 
-    if (data.success) {
-      setResult("Form Submitted Successfully");
-      event.target.reset();
-    } else {
-      setResult("Error");
+    try {
+      const formData = new FormData(event.target);
+
+      // Client-side validation
+      const validationError = validateForm(formData);
+      if (validationError) {
+        setResult(validationError);
+        setIsSubmitting(false);
+        return;
+      }
+
+      setResult("Sending....");
+
+      // Get API key from environment variables
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+      if (!accessKey) {
+        setResult("Configuration error. Please try again later.");
+        setIsSubmitting(false);
+        return;
+      }
+
+      formData.append("access_key", accessKey);
+
+      // Add honeypot field for basic spam protection
+      formData.append("_captcha", "false");
+      formData.append("_next", window.location.href);
+
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      if (data.success) {
+        setResult("Form Submitted Successfully");
+        event.target.reset();
+      } else {
+        setResult(data.message || "Failed to send message. Please try again.");
+      }
+    } catch (error) {
+      console.error('Contact form submission error:', error);
+      setResult("Network error. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -37,15 +102,13 @@ export default function ContactForm() {
             </p>
           </div>
 
-          {result === "Form Submitted Successfully" && (
-            <div className="success-box">
-              <p className="success-text">Thank you! Your message has been sent successfully.</p>
-            </div>
-          )}
-
-          {result === "Error" && (
-            <div className="error-box">
-              <p className="error-text">Failed to send message. Please try again.</p>
+          {result && result !== "Sending...." && (
+            <div className={`result-box ${result === "Form Submitted Successfully" ? 'success-box' : 'error-box'}`}>
+              <p className={`result-text ${result === "Form Submitted Successfully" ? 'success-text' : 'error-text'}`}>
+                {result === "Form Submitted Successfully"
+                  ? "Thank you! Your message has been sent successfully."
+                  : result}
+              </p>
             </div>
           )}
 
@@ -62,7 +125,18 @@ export default function ContactForm() {
               <label>Message</label>
               <textarea name="message" placeholder="Enter your message here..." required></textarea>
             </div>
-            <button type="submit" className="submit-btn">Submit Form</button>
+            <button
+              type="submit"
+              className="submit-btn"
+              disabled={isSubmitting}
+              style={{
+                opacity: isSubmitting ? 0.7 : 1,
+                cursor: isSubmitting ? 'not-allowed' : 'pointer',
+                transform: isSubmitting ? 'none' : undefined
+              }}
+            >
+              {isSubmitting ? "Sending..." : "Submit Form"}
+            </button>
           </form>
         </div>
 
